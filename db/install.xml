@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<XMLDB PATH="local/lockstress/db" VERSION="20251031" COMMENT="Database tables for the Lock stress testing plugin" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../../../lib/xmldb/xmldb.xsd">
+    <TABLES>
+        <TABLE NAME="local_lockstress" COMMENT="Records created by the lock stress test tool">
+            <FIELDS>
+                <FIELD NAME="id" TYPE="int" LENGTH="10" NOTNULL="true" SEQUENCE="true"/>
+                <FIELD NAME="resource" TYPE="char" LENGTH="100" NOTNULL="true" SEQUENCE="false" COMMENT="Lock resource identifier"/>
+                <FIELD NAME="recordvalue" TYPE="text" NOTNULL="false" SEQUENCE="false" COMMENT="Arbitrary payload stored during the test"/>
+                <FIELD NAME="insertedby" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0" SEQUENCE="false" COMMENT="User who triggered the insert"/>
+                <FIELD NAME="timecreated" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0" SEQUENCE="false" COMMENT="Unix timestamp of creation"/>
+            </FIELDS>
+            <KEYS>
+                <KEY NAME="primary" TYPE="primary" FIELDS="id"/>
+            </KEYS>
+            <INDEXES>
+                <INDEX NAME="resource_ix" UNIQUE="false" FIELDS="resource"/>
+            </INDEXES>
+        </TABLE>
+    </TABLES>
+</XMLDB>
